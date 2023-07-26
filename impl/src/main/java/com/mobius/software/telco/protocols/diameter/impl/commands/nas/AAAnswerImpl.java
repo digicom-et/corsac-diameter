@@ -280,7 +280,7 @@ public class AAAnswerImpl extends com.mobius.software.telco.protocols.diameter.i
 	@Override
 	public Long getAuthApplicationId() 
 	{
-		if(originAAAProtocol == null)
+		if(authApplicationId == null)
 			return null;
 		
 		return authApplicationId.getUnsigned();
