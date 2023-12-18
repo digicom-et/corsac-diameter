@@ -23,7 +23,6 @@ import java.util.List;
 
 import com.mobius.software.telco.protocols.diameter.annotations.DiameterCommandDefinition;
 import com.mobius.software.telco.protocols.diameter.commands.commons.AuthenticationAnswer;
-import com.mobius.software.telco.protocols.diameter.exceptions.AvpNotSupportedException;
 import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.CcRequestTypeEnum;
 import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.CcSessionFailoverEnum;
 import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.CostInformation;
@@ -50,13 +49,13 @@ public interface CreditControlAnswer extends AuthenticationAnswer
 	
 	void setCcRequestNumber(Long value);
 	
-	public GrantedServiceUnit getGrantedServiceUnit() throws AvpNotSupportedException;
+	public GrantedServiceUnit getGrantedServiceUnit();
 	
-	void setGrantedServiceUnit(GrantedServiceUnit value) throws AvpNotSupportedException;
+	void setGrantedServiceUnit(GrantedServiceUnit value);
 	
-	public Date getEventTimestamp() throws AvpNotSupportedException;
+	public Date getEventTimestamp();
 	
-	void setEventTimestamp(Date value) throws AvpNotSupportedException;
+	void setEventTimestamp(Date value);
 	
 	public List<MultipleServicesCreditControl> getMultipleServicesCreditControl();
 	

@@ -23,7 +23,6 @@ import java.util.List;
 
 import com.mobius.software.telco.protocols.diameter.annotations.DiameterCommandDefinition;
 import com.mobius.software.telco.protocols.diameter.commands.DiameterRequest;
-import com.mobius.software.telco.protocols.diameter.exceptions.AvpNotSupportedException;
 import com.mobius.software.telco.protocols.diameter.primitives.common.TerminationCauseEnum;
 import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.CcRequestTypeEnum;
 import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.MultipleServicesCreditControl;
@@ -65,13 +64,13 @@ public interface CreditControlRequest extends DiameterRequest
 	
 	void setSubscriptionId(List<SubscriptionId> value);
 
-	public Long getServiceIdentifier() throws AvpNotSupportedException;
+	public Long getServiceIdentifier();
 	
-	void setServiceIdentifier(Long value) throws AvpNotSupportedException;			
+	void setServiceIdentifier(Long value);			
 	
-	public List<UsedServiceUnit> getUsedServiceUnit() throws AvpNotSupportedException;		
+	public List<UsedServiceUnit> getUsedServiceUnit();		
 	
-	void setUsedServiceUnit(List<UsedServiceUnit> value) throws AvpNotSupportedException;
+	void setUsedServiceUnit(List<UsedServiceUnit> value);
 
 	public TerminationCauseEnum getTerminationCause();
 	
@@ -93,9 +92,9 @@ public interface CreditControlRequest extends DiameterRequest
 	
 	void setRequestedAction(RequestedActionEnum value);
 	
-	public Long getCcSubSessionId() throws AvpNotSupportedException;
+	public Long getCcSubSessionId();
 	
-	void setCcSubSessionId(Long value) throws AvpNotSupportedException;
+	void setCcSubSessionId(Long value);
 	
 	public ServiceInformation getServiceInformation();
 	

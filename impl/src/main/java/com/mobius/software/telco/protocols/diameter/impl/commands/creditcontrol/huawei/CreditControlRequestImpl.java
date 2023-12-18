@@ -7,7 +7,6 @@ import java.util.List;
 import com.mobius.software.telco.protocols.diameter.annotations.DiameterCommandImplementation;
 import com.mobius.software.telco.protocols.diameter.annotations.DiameterValidate;
 import com.mobius.software.telco.protocols.diameter.commands.creditcontrol.huawei.CreditControlRequest;
-import com.mobius.software.telco.protocols.diameter.exceptions.AvpNotSupportedException;
 import com.mobius.software.telco.protocols.diameter.impl.commands.DiameterRequestWithSessionAndRealmBase;
 import com.mobius.software.telco.protocols.diameter.impl.primitives.common.AuthApplicationIdImpl;
 import com.mobius.software.telco.protocols.diameter.impl.primitives.common.EventTimestampImpl;
@@ -208,7 +207,7 @@ public class CreditControlRequestImpl extends DiameterRequestWithSessionAndRealm
 	}
 
 	@Override
-	public Long getCcSubSessionId() throws AvpNotSupportedException
+	public Long getCcSubSessionId()
 	{
 		if(this.accountingSubSessionId==null)
 			return null;
@@ -217,7 +216,7 @@ public class CreditControlRequestImpl extends DiameterRequestWithSessionAndRealm
 	}
 
 	@Override
-	public void setCcSubSessionId(Long value) throws AvpNotSupportedException
+	public void setCcSubSessionId(Long value)
 	{
 		if(value == null)
 			this.accountingSubSessionId = null;
@@ -256,7 +255,7 @@ public class CreditControlRequestImpl extends DiameterRequestWithSessionAndRealm
 	}
 
 	@Override
-	public Long getServiceIdentifier() throws AvpNotSupportedException
+	public Long getServiceIdentifier()
 	{
 		if(serviceIdentifier == null)
 			return null;
@@ -265,7 +264,7 @@ public class CreditControlRequestImpl extends DiameterRequestWithSessionAndRealm
 	}
 
 	@Override
-	public void setServiceIdentifier(Long value) throws AvpNotSupportedException
+	public void setServiceIdentifier(Long value)
 	{
 		if(value == null)
 			this.serviceIdentifier = null;
@@ -322,13 +321,13 @@ public class CreditControlRequestImpl extends DiameterRequestWithSessionAndRealm
 	}
 
 	@Override
-	public List<UsedServiceUnit> getUsedServiceUnit() throws AvpNotSupportedException 
+	public List<UsedServiceUnit> getUsedServiceUnit() 
 	{
 		return usedServiceUnit;
 	}
 
 	@Override
-	public void setUsedServiceUnit(List<UsedServiceUnit> value) throws AvpNotSupportedException
+	public void setUsedServiceUnit(List<UsedServiceUnit> value)
 	{
 		this.usedServiceUnit = value;
 	}
