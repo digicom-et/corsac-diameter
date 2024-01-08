@@ -42,7 +42,5 @@ public @interface DiameterAvpDefinition
 	
 	public long vendorId();	
 	
-	public int position() default -1;
-	
 	public String name();
 }
