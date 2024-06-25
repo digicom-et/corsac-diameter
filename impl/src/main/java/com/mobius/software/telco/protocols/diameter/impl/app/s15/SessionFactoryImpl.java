@@ -18,37 +18,40 @@ package com.mobius.software.telco.protocols.diameter.impl.app.s15;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-import org.restcomm.cluster.IDGenerator;
-
-import com.mobius.software.telco.protocols.diameter.ApplicationIDs;
+import com.mobius.software.telco.protocols.diameter.DiameterProvider;
+import com.mobius.software.telco.protocols.diameter.app.ClientAuthListener;
+import com.mobius.software.telco.protocols.diameter.app.ServerAuthListener;
+import com.mobius.software.telco.protocols.diameter.app.s15.S15ClientSession;
+import com.mobius.software.telco.protocols.diameter.app.s15.S15ServerSession;
 import com.mobius.software.telco.protocols.diameter.app.s15.SessionFactory;
+import com.mobius.software.telco.protocols.diameter.commands.s15.AbortSessionAnswer;
+import com.mobius.software.telco.protocols.diameter.commands.s15.AbortSessionRequest;
+import com.mobius.software.telco.protocols.diameter.commands.s15.CreditControlAnswer;
 import com.mobius.software.telco.protocols.diameter.commands.s15.CreditControlRequest;
+import com.mobius.software.telco.protocols.diameter.commands.s15.ReAuthAnswer;
+import com.mobius.software.telco.protocols.diameter.commands.s15.ReAuthRequest;
+import com.mobius.software.telco.protocols.diameter.commands.s15.SessionTerminationAnswer;
+import com.mobius.software.telco.protocols.diameter.commands.s15.SessionTerminationRequest;
 import com.mobius.software.telco.protocols.diameter.exceptions.AvpNotSupportedException;
-import com.mobius.software.telco.protocols.diameter.exceptions.MissingAvpException;
-import com.mobius.software.telco.protocols.diameter.impl.commands.s15.CreditControlRequestImpl;
-import com.mobius.software.telco.protocols.diameter.primitives.creditcontrol.CcRequestTypeEnum;
 
 public class SessionFactoryImpl implements SessionFactory
 {
-	public static final long APPLICATION_ID=ApplicationIDs.S15;
+	private DiameterProvider<? extends ClientAuthListener<CreditControlAnswer,ReAuthRequest,AbortSessionRequest,SessionTerminationAnswer>, ? extends ServerAuthListener<CreditControlRequest,ReAuthAnswer,AbortSessionAnswer,SessionTerminationRequest>,?, ?, ?> provider;
 	
-	private IDGenerator<?> idGenerator;
-	
-	private Long applicationId = APPLICATION_ID;
-	
-	public SessionFactoryImpl(IDGenerator<?> idGenerator)
+	public SessionFactoryImpl(DiameterProvider<? extends ClientAuthListener<CreditControlAnswer,ReAuthRequest,AbortSessionRequest,SessionTerminationAnswer>, ? extends ServerAuthListener<CreditControlRequest,ReAuthAnswer,AbortSessionAnswer,SessionTerminationRequest>,?, ?, ?> provider)
 	{
-		this.idGenerator = idGenerator;
+		this.provider = provider;
 	}
-	
-	public SessionFactoryImpl(IDGenerator<?> idGenerator, long applicationId)
+
+	@Override
+	public S15ClientSession createClientSession(CreditControlRequest request) throws AvpNotSupportedException
 	{
-		this.idGenerator = idGenerator;
-		this.applicationId = applicationId;
+		return new S15ClientSessionImpl(request.getSessionId(), provider);
 	}
-	
-	public CreditControlRequest createCreditControlRequest(String originHost,String originRealm,String destinationHost,String destinationRealm, CcRequestTypeEnum ccRequestType, Long ccRequestNumber) throws MissingAvpException, AvpNotSupportedException
+
+	@Override
+	public S15ServerSession createServerSession(CreditControlRequest request) throws AvpNotSupportedException
 	{
-		return new CreditControlRequestImpl(originHost, originRealm, destinationHost, destinationRealm, false, idGenerator.generateID().toString(), applicationId, ccRequestType, ccRequestNumber);
-	}	
+		return new S15ServerSessionImpl(request.getSessionId(), provider);
+	}
 }
