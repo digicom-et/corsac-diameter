@@ -19,19 +19,21 @@ package com.mobius.software.telco.protocols.diameter.app.nta;
  */
 
 
-import com.mobius.software.telco.protocols.diameter.commands.nta.EventConfigurationAnswer;
+
 import com.mobius.software.telco.protocols.diameter.commands.nta.EventConfigurationRequest;
-import com.mobius.software.telco.protocols.diameter.commands.nta.EventReportingAnswer;
 import com.mobius.software.telco.protocols.diameter.commands.nta.EventReportingRequest;
 import com.mobius.software.telco.protocols.diameter.exceptions.AvpNotSupportedException;
+
+
 
 public interface SessionFactory
 {
 	public NtaEventConfigurationClientSession createClientSession(EventConfigurationRequest request) throws AvpNotSupportedException;	
 	
-	public NtaEventConfigurationServerSession createServerSession(EventConfigurationAnswer request) throws AvpNotSupportedException;	
+	public NtaEventConfigurationServerSession createServerSession(EventConfigurationRequest  request) throws AvpNotSupportedException;	
 	
-	public NtaEventReportingClientSession createServerSession(EventReportingRequest request) throws AvpNotSupportedException;
+	public NtaEventReportingClientSession createClientSession(EventReportingRequest request) throws AvpNotSupportedException;
 	
-	public NtaEventReportingServerSession createServerSession(EventReportingAnswer request) throws AvpNotSupportedException;	
+	public NtaEventReportingServerSession createServerSession(EventReportingRequest request) throws AvpNotSupportedException;
+
 }
