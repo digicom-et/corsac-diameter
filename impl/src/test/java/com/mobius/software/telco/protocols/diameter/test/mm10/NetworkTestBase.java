@@ -49,7 +49,7 @@ public class NetworkTestBase
 	
 	protected static final String localLinkID = "1";
 	
-	public void setupRemote() throws Exception
+	public void setupRemote(Long duplicateTimeout,Long duplicatePeriod) throws Exception
 	{
 		if(workerPool==null)
 		{
@@ -61,7 +61,7 @@ public class NetworkTestBase
 		@SuppressWarnings("unused")
 		Class<?> roClazz = com.mobius.software.telco.protocols.diameter.impl.commands.mm10.MessageProcessRequestImpl.class;
 		
-		serverStack=new DiameterStackImpl(generator, workerPool, 4, "client.mobius-software.com", "Mobius Diameter", 0L, 10L, idleTimeout, responseTimeout, reconnectTimeout, 0L, 0L);
+		serverStack=new DiameterStackImpl(generator, workerPool, 4, "client.mobius-software.com", "Mobius Diameter", 0L, 10L, idleTimeout, responseTimeout, reconnectTimeout, duplicateTimeout, duplicatePeriod);
 		serverStack.getNetworkManager().addLink(localLinkID, InetAddress.getByName("127.0.0.1"), 13868,  InetAddress.getByName("127.0.0.1"), 4868, true, true, "127.0.0.1", "server.mobius-software.com", "127.0.0.1", "client.mobius-software.com", false);
 		serverStack.getNetworkManager().registerApplication(localLinkID, Arrays.asList(new VendorSpecificApplicationId[] {}), Arrays.asList(new Long[] { new Long(ApplicationIDs.MM10) }), Arrays.asList(new Long[] {}), Package.getPackage("com.mobius.software.telco.protocols.diameter.commands.mm10"), Package.getPackage("com.mobius.software.telco.protocols.diameter.impl.commands.mm10"));
 		serverStack.getNetworkManager().startLink(localLinkID);		
@@ -91,7 +91,7 @@ public class NetworkTestBase
 		{
 			serverStack.stop();
 			serverStack = null;
-		}			
+		}
 	}
 	
 	public void stopLocal() throws DiameterException
@@ -100,6 +100,6 @@ public class NetworkTestBase
 		{
 			localStack.stop();
 			localStack = null;
-		}			
+		}
 	}
 }
